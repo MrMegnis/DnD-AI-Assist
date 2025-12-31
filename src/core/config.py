@@ -1,0 +1,21 @@
+import os
+
+
+class Settings:
+    BASE_URL = "https://dnd.su"
+    SITEMAP_URL = "https://dnd.su/sitemap.xml"
+
+    # Куда сохранять данные
+    DATA_DIR = os.path.join(os.getcwd(), "data", "raw")
+
+    # Фильтры URL (что мы хотим парсить)
+    # Ключ = категория для БД, Значение = подстрока в URL
+    URL_FILTERS = {
+        "spells": "/spells/",
+        "classes": "/class/",
+        "articles": "/articles/newbie/"
+    }
+
+
+settings = Settings()
+os.makedirs(settings.DATA_DIR, exist_ok=True)

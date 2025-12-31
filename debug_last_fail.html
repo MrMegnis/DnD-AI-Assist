@@ -1,0 +1,518 @@
+<!DOCTYPE html><!-- by Unbat / Igor Nedosekov / unbat / 2017 - 2025 -->
+<html lang="ru">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Грозовая сфера / Заклинания D&D 5 / Homebrew</title>
+	<meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="«Грозовая сфера (Thunder sphere)» - заклинание 3-го уровня школы «воплощение» D&D 5-й редакции. Заклинание могут читать персонажи таких классов как чародей, колдун, волшебник, друид." />
+    <meta name="keywords" content="dnd spells,заклинания,заклинания на русском,спеллы, днд spells,заклинания,заклинания на русском,спеллы, d&d spells,заклинания,заклинания на русском,спеллы, dnd 5 spells,заклинания,заклинания на русском,спеллы, днд 5 spells,заклинания,заклинания на русском,спеллы, d&d 5 spells,заклинания,заклинания на русском,спеллы, подземелья и драконы spells,заклинания,заклинания на русском,спеллы, dungeons and dragons spells,заклинания,заклинания на русском,спеллы, dnd spells,заклинания,заклинания на русском,спеллы Грозовая сфера [Thunder sphere], днд spells,заклинания,заклинания на русском,спеллы Грозовая сфера [Thunder sphere], d&d spells,заклинания,заклинания на русском,спеллы Грозовая сфера [Thunder sphere], dnd 5 spells,заклинания,заклинания на русском,спеллы Грозовая сфера [Thunder sphere], днд 5 spells,заклинания,заклинания на русском,спеллы Грозовая сфера [Thunder sphere], d&d 5 spells,заклинания,заклинания на русском,спеллы Грозовая сфера [Thunder sphere], подземелья и драконы spells,заклинания,заклинания на русском,спеллы Грозовая сфера [Thunder sphere], dungeons and dragons spells,заклинания,заклинания на русском,спеллы Грозовая сфера [Thunder sphere]" />
+    <meta property="og:title" content="Грозовая сфера / Заклинания D&D 5 / Homebrew" />
+    <meta property="og:description" content="«Грозовая сфера (Thunder sphere)» - заклинание 3-го уровня школы «воплощение» D&D 5-й редакции. Заклинание могут читать персонажи таких классов как чародей, колдун, волшебник, друид." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dnd.su/homebrew/spells/1346-thunder-sphere/" />
+    <meta property="og:image" content="https://dnd.su/img/thumbnail.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+	        <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+	
+    <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="57x57" href="/img/favicon/apple-touch-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="/img/favicon/apple-touch-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon/apple-touch-icon-76x76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="/img/favicon/apple-touch-icon-114x114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/img/favicon/apple-touch-icon-120x120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/img/favicon/apple-touch-icon-144x144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-touch-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon-180x180.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="/img/favicon/apple-icon-60x60.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="/img/favicon/apple-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon/apple-icon-76x76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="/img/favicon/apple-icon-114x114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/img/favicon/apple-icon-120x120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/img/favicon/apple-icon-144x144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-icon-180x180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon/android-icon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png" />
+    <meta name="msapplication-TileImage" content="/img/favicon/ms-icon-144x144.png" />
+    <link rel="manifest" href="/img/favicon/manifest.json" />
+    <meta name="msapplication-TileColor" content="#000000" />
+    <meta name="theme-color" content="#000000" />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,500,500i,600,600i,700,700i&amp;subset=cyrillic-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Neucha&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/beta/css/common.min.css?v=3.0.130">
+<link rel="stylesheet" type="text/css" href="/beta/css/print.min.css?v=3.0.130">
+<link rel="stylesheet" type="text/css" href="/ennin/rolltable.css?v=3.0.130">
+<link rel="stylesheet" type="text/css" href="/beta/css/script.typos.min.css?v=3.0.130">
+
+    <meta name="yandex-verification" content="ad850fa96eef28f1" />
+
+	    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P6QSMG73H5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-P6QSMG73H5');
+    </script>
+<!-- Yandex.Metrika counter --> <script type="text/javascript" > (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)}; m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}) (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym"); ym(42419409, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true }); </script> <noscript><div><img src="https://mc.yandex.ru/watch/42419409" style="position:absolute; left:-9999px;" alt="" /></div></noscript> <!-- /Yandex.Metrika counter -->
+</head>
+<body id="body">
+
+<header>
+    <div class="wrapper">
+
+        <div class="header">
+
+            <h2 class="header-logo">
+                <a href="/">DnD.su</a>
+            </h2>
+
+            <h1 class="header-page_title">
+				<a href='/homebrew/spells/1346-thunder-sphere/'>Грозовая сфера</a><span> — </span><a href='/homebrew/spells/'>Homebrew Заклинания</a>            </h1>
+
+			
+            <div id="top__hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+<div class="toUp">	<span class="svg svg-24 svg--dropdown "><svg><use xlink:href="/beta/img/sprite.svg#dropdown"></use></svg></span></div>
+    <main>
+        <div class="cont">
+
+			
+<aside id="aside">
+
+    <nav>
+        <ul class="left_menu">
+
+            <li class="item_level_1 item_link_head">
+                <a href="https://boosty.to/dnd.su" target="_blank" class="boosty">	<span class="svg svg-20 svg--boosty "><svg><use xlink:href="/beta/img/sprite.svg#boosty"></use></svg></span><span class="item_text">Boosty</span></a>
+                <a href="https://discord.com/invite/NVj9b4tWmb" target="_blank" class="discord">	<span class="svg svg-20 svg--discord "><svg><use xlink:href="/beta/img/sprite.svg#discord"></use></svg></span><span class="item_text">Discord</span></a>
+            </li>
+
+	                        <li class="item_level_1 item_link_head domain-switch">
+                    <a href="https://next.dnd.su/" class="active">5e24 	<span class="svg svg-16 svg--external_link "><svg><use xlink:href="/beta/img/sprite.svg#external_link"></use></svg></span></a>
+                    <span class="delimiter">/</span> <span class="passive">5e14</span>
+                </li>
+		        
+
+<li class="item_level_1">
+
+    <a href="#" class="item_link_1 dropdown_trigger active" data-menu="menu-1">
+        <span class="item_text">Справочники</span>
+			<span class="svg svg-16 svg--dropdown "><svg><use xlink:href="/beta/img/sprite.svg#dropdown"></use></svg></span>    </a>
+
+    <ul class="dropdown-list">
+
+        <li class="item_level_2">
+            <a href="/class/" class="item_link_2">
+			    	<span class="svg svg-16 svg--helmet "><svg><use xlink:href="/beta/img/sprite.svg#helmet"></use></svg></span>                <span class="item_text">Классы</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/race/" class="item_link_2">
+			    	<span class="svg svg-16 svg--race "><svg><use xlink:href="/beta/img/sprite.svg#race"></use></svg></span>                <span class="item_text">Расы и происхождения</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/backgrounds/" class="item_link_2">
+			    	<span class="svg svg-16 svg--scroll "><svg><use xlink:href="/beta/img/sprite.svg#scroll"></use></svg></span>                <span class="item_text">Предыстории</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/feats/" class="item_link_2">
+			    	<span class="svg svg-16 svg--puzzle "><svg><use xlink:href="/beta/img/sprite.svg#puzzle"></use></svg></span>                <span class="item_text">Черты</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/spells/" class="item_link_2">
+			    	<span class="svg svg-16 svg--book "><svg><use xlink:href="/beta/img/sprite.svg#book"></use></svg></span>                <span class="item_text">Заклинания</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/bestiary/" class="item_link_2">
+			    	<span class="svg svg-16 svg--monster "><svg><use xlink:href="/beta/img/sprite.svg#monster"></use></svg></span>                <span class="item_text">Бестиарий</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/items/" class="item_link_2">
+			    	<span class="svg svg-16 svg--crystalball "><svg><use xlink:href="/beta/img/sprite.svg#crystalball"></use></svg></span>                <span class="item_text">Магические предметы</span>
+            </a>
+        </li>
+
+		
+    </ul>
+</li>
+<li class="item_level_1">
+
+	<a href="#" class="item_link_1 dropdown_trigger active" data-menu="menu-newbie">
+		<span class="item_text" style="color: var(--color-mint);">Новичку</span>
+			<span class="svg svg-16 svg--dropdown "><svg><use xlink:href="/beta/img/sprite.svg#dropdown"></use></svg></span>	</a>
+
+	<ul class="dropdown-list">
+
+            <li class="item_level_2">
+        <a href="/articles/newbie/536-how-to-start-playing-dd/" class="item_link_2">
+            <span class="item_text">Как начать играть в D&D</span>
+        </a>
+    </li>
+    <li class="item_level_2">
+        <a href="/articles/newbie/468-using-ability-scores/" class="item_link_2">
+            <span class="item_text">Использование характеристик</span>
+        </a>
+    </li>
+    <li class="item_level_2">
+        <a href="/articles/newbie/26-main-formulas/" class="item_link_2">
+            <span class="item_text">Основные формулы</span>
+        </a>
+    </li>
+    <li class="item_level_2">
+        <a href="/articles/newbie/722-pregenerated-characters/" class="item_link_2">
+            <span class="item_text">Готовые персонажи</span>
+        </a>
+    </li>
+    <li class="item_level_2">
+        <a href="/articles/newbie/564-faq/" class="item_link_2">
+            <span class="item_text">Часто задаваемые вопросы</span>
+        </a>
+    </li>	</ul>
+</li><li class="item_level_1">
+
+    <a href="#" class="item_link_1 dropdown_trigger active" data-menu="menu-2">
+        <span class="item_text">Статьи</span>
+			<span class="svg svg-16 svg--dropdown "><svg><use xlink:href="/beta/img/sprite.svg#dropdown"></use></svg></span>    </a>
+
+    <ul class="dropdown-list">
+
+        <li class="item_level_2">
+            <a href="/articles/bestiary/" class="item_link_2">
+                <span class="item_text">Бестиарий</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/articles/inventory/" class="item_link_2">
+                <span class="item_text">Инвентарь</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/articles/mechanics/" class="item_link_2">
+                <span class="item_text">Игровые механики</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/articles/lore/" class="item_link_2">
+                <span class="item_text">Lore</span>
+            </a>
+        </li>
+
+	            <li class="item_level_2">
+            <a href="/articles/homebrew/" class="item_link_2">
+                <span class="item_text">Homebrew</span>
+            </a>
+        </li>
+        
+        <li class="item_level_2">
+            <a href="/articles/news/" class="item_link_2">
+                <span class="item_text">Новости сайта</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/articles/partners/" class="item_link_2">
+                <span class="item_text">Сообщество</span>
+            </a>
+        </li>
+
+    </ul>
+</li>
+        <li class="ya-search">
+            <div class="ya-search">
+                <div class="ya-site-form ya-site-form_inited_no" onclick="return {'action':'/search/','arrow':false,'bg':'transparent','fontsize':14,'fg':'#000000','language':'ru','logo':'rw','publicname':'Поиск по сайту DnD.su','suggest':true,'target':'_self','tld':'ru','type':2,'usebigdictionary':true,'searchid':2294916,'input_placeholder':'Поиск по сайту'}">
+                    <form action="https://yandex.ru/search/site/" method="get" target="_self" accept-charset="utf-8" class="search">
+                        <input type="hidden" name="searchid" value="2294916"/>
+                        <input type="hidden" name="l10n" value="ru"/>
+                        <input type="hidden" name="reqenc" value="utf-8"/>
+                        <input type="search" name="text" value=""/>
+                        <input type="submit" value="Найти" style="cursor:pointer"/>
+                    </form>
+                </div>
+                <style>.ya-page_js_yes .ya-site-form_inited_no {
+                        display: none
+                    }
+
+                    #ya-site-form0 .ya-site-form__search-input {
+                        padding: 0
+                    }</style>
+                <script type="text/javascript">(function (w, d, c) {
+                        var s = d.createElement('script'), h = d.getElementsByTagName('script')[0],
+                            e = d.documentElement;
+                        if ((' ' + e.className + ' ').indexOf(' ya-page_js_yes ') === -1) {
+                            e.className += ' ya-page_js_yes';
+                        }
+                        s.type = 'text/javascript';
+                        s.async = true;
+                        s.charset = 'utf-8';
+                        s.src = (d.location.protocol === 'https:' ? 'https:' : 'http:') + '//site.yandex.net/v2.0/js/all.js';
+                        h.parentNode.insertBefore(s, h);
+                        (w[c] || (w[c] = [])).push(function () {
+                            Ya.Site.Form.init()
+                        })
+                    })(window, document, 'yandex_site_callbacks');</script>
+            </div>
+        </li>
+
+		
+<li class="item_level_1">
+
+    <a href="#" class="item_link_1 dropdown_trigger active" data-menu="menu-4">
+        <span class="item_text">Инструменты</span>
+			<span class="svg svg-16 svg--dropdown "><svg><use xlink:href="/beta/img/sprite.svg#dropdown"></use></svg></span>    </a>
+
+    <ul class="dropdown-list">
+
+        <li class="item_level_2">
+            <a href="/point_buy/" class="item_link_2">
+			    	<span class="svg svg-16 svg--stats "><svg><use xlink:href="/beta/img/sprite.svg#stats"></use></svg></span>                <span class="item_text">Закуп характеристик</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/loot/" class="item_link_2">
+					<span class="svg svg-16 svg--chest "><svg><use xlink:href="/beta/img/sprite.svg#chest"></use></svg></span>                <span class="item_text">Генератор добычи</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/encounter_difficulty/" class="item_link_2">
+			    	<span class="svg svg-16 svg--swords "><svg><use xlink:href="/beta/img/sprite.svg#swords"></use></svg></span>                <span class="item_text">Сложность боя</span>
+            </a>
+        </li>
+
+        
+        <li class="item_level_2">
+            <a href="/praise_the_random/" class="item_link_2">
+			    	<span class="svg svg-16 svg--clover "><svg><use xlink:href="/beta/img/sprite.svg#clover"></use></svg></span>                <span class="item_text">Мне повезёт</span>
+            </a>
+        </li>
+
+
+
+    </ul>
+</li>
+<li class="item_level_1">
+
+    <a href="#" class="item_link_1 dropdown_trigger active" data-menu="menu-5">
+        <span class="item_text">Пользователь</span>
+			<span class="svg svg-16 svg--dropdown "><svg><use xlink:href="/beta/img/sprite.svg#dropdown"></use></svg></span>    </a>
+
+    <ul class="dropdown-list">
+
+		
+        <li class="item_level_2">
+            <a href="/settings/" class="item_link_2">
+			    	<span class="svg svg-16 svg--gear "><svg><use xlink:href="/beta/img/sprite.svg#gear"></use></svg></span>                <span class="item_text">Настройки</span>
+            </a>
+        </li>
+
+	    
+	    
+	    
+	    
+	    
+            <li class="item_level_2 form-auth">
+			                    <form method="post" action="/login/native/?from=%2Fhomebrew%2Fspells%2F1346-thunder-sphere%2F">
+				                        <div class="grid">
+
+                        <div class="col-24">
+	                        <input type="text" required="true" name="login" value="" placeholder="Логин" class="if if-text">                        </div>
+
+                        <div class="col-24">
+	                        <input type="password" required="true" name="password" value="" placeholder="*****" class="if if-text">                        </div>
+
+                        <div class="col-24">
+                            <input type="checkbox" name="remember_me" placeholder="Запомнить" class="if if-checkbox if-sm if-contrast">                        </div>
+
+                        <div class="col-9">
+                            <input type="submit" class="btn btn-primary" value="Войти">
+                        </div>
+
+                        <div class="col-5">
+                            <a class="btn btn-primary social_auth" href="/login/vkontakte/?from=%2Fhomebrew%2Fspells%2F1346-thunder-sphere%2F">
+			                    	<span class="svg svg-20 svg--vkontakte "><svg><use xlink:href="/beta/img/sprite.svg#vkontakte"></use></svg></span>                            </a>
+                        </div>
+
+                        <div class="col-5">
+                            <a class="btn btn-primary social_auth" href="/login/yandex/?from=%2Fhomebrew%2Fspells%2F1346-thunder-sphere%2F">
+			                    	<span class="svg svg-20 svg--yandex "><svg><use xlink:href="/beta/img/sprite.svg#yandex"></use></svg></span>                            </a>
+                        </div>
+
+                        <div class="col-5">
+                            <a class="btn btn-primary social_auth" href="/login/google/?from=%2Fhomebrew%2Fspells%2F1346-thunder-sphere%2F">
+			                    	<span class="svg svg-20 svg--google "><svg><use xlink:href="/beta/img/sprite.svg#google"></use></svg></span>                            </a>
+                        </div>
+
+                    </div>
+                </form>
+            </li>
+
+            <li class="item_level_2">
+                <a href="/registration/" class="item_link_2">
+                    <span class="item_text">Регистрация</span>
+                </a>
+            </li>
+
+        
+
+    </ul>
+</li>
+<li class="item_level_1">
+
+    <a href="#" class="item_link_1 dropdown_trigger active" data-menu="menu-7">
+        <span class="item_text">Партнёры</span>
+			<span class="svg svg-16 svg--dropdown "><svg><use xlink:href="/beta/img/sprite.svg#dropdown"></use></svg></span>    </a>
+
+    <ul class="dropdown-list">
+		<li class="item_level_2"><a href="/articles/partners/" class="item_link_2"><span class="item_text">Новости сообщества</span></a></li><li class="item_level_2"><a href="https://dm.am?partner=dnd.su" title="Форумные рпг на любой вкус" target="_blank" class="item_link_2 partner"><span class="sprite-partners__dmam partner-icon"></span><span class="item_text">Dungeonmaster.ru</span></a></li><li class="item_level_2"><a href="https://dndloot.ru?partner=dnd.su" target="_blank" title="DnDLoot (Сайт для управления инвентарём персонажей в играх по правилам D&D)" class="item_link_2 partner"><span class="sprite-partners__dndloot partner-icon"></span>DnDLoot</a></li><li class="item_level_2"><a href="https://www.youtube.com/channel/UCHvgDnlfa2zJXpaSEdX4_8w?partner=dnd.su" target="_blank" title="Monster park (Monster park of f#king Stark)" class="item_link_2 partner"><span class="sprite-partners__stark partner-icon"></span>Monster park</a></li><li class="item_level_2"><a href="https://vk.com/hesgar?partner=dnd.su" target="_blank" title="Сады гесперид (Советы мастерам даю какие-то. То ли про D&D паблик, то ли нет, хрен его разбери.)" class="item_link_2 partner"><span class="sprite-partners__hesgar partner-icon"></span>Сады гесперид</a></li><li class="item_level_2"><a href="https://vk.com/anykeyspb?partner=dnd.su" target="_blank" title="ANY KEY (Настольные игры | D&D | Петербург |Спб)" class="item_link_2 partner"><span class="sprite-partners__anykey partner-icon"></span>ANY KEY</a></li><li class="item_level_2"><a href="https://vk.com/drunkenbadger?partner=dnd.su" target="_blank" title="Накидавшийся барсук (Make DnD, not war.)" class="item_link_2 partner"><span class="sprite-partners__drunkenbadger partner-icon"></span>Накидавшийся барсук</a></li><li class="item_level_2"><a href="https://www.youtube.com/channel/UCEDRLNTs-Fp3AZfxveT8d3w?partner=dnd.su" target="_blank" title="Lore (Описание мира Forgotten Realms)" class="item_link_2 partner"><span class="sprite-partners__lore partner-icon"></span>Lore</a></li><li class="item_level_2"><a href="https://t.me/dnd_iaram?partner=dnd.su" target="_blank" title="Инсомнум D&D (Про вордбилдинг в реальном времени)" class="item_link_2 partner"><span class="sprite-partners__dnd_iaram partner-icon"></span>Инсомнум D&D</a></li><li class="item_level_2"><a href="https://www.youtube.com/@DangaMasta?partner=dnd.su" target="_blank" title="Данжа Маста (Канал о создании билдов различных персонажей в ДнД)" class="item_link_2 partner"><span class="sprite-partners__dangamasta partner-icon"></span>Данжа Маста</a></li><li class="item_level_2"><a href="https://vk.com/gooddragondice?partner=dnd.su" target="_blank" title="GoodDragon Dice (Лавка кубиков)" class="item_link_2 partner"><span class="sprite-partners__gdd partner-icon"></span>GoodDragon Dice</a></li><li class="item_level_2"><a href="https://www.youtube.com/channel/UCV9INoFWsIRKcBpzOMJ3CtQ?partner=dnd.su" target="_blank" title="ReQuest (Канал ReQuest. Записи игр D&D и не только со стримов на Twitch)" class="item_link_2 partner"><span class="sprite-partners__request partner-icon"></span>ReQuest</a></li><li class="item_level_2"><a href="https://t.me/Lasspark?partner=dnd.su" target="_blank" title="Lasspark" class="item_link_2 partner"><span class="sprite-partners__lasspark partner-icon"></span>Lasspark</a></li><li class="item_level_2"><a href="https://badmimic.com?partner=dnd.su" target="_blank" title="Сокровища Мимика (3D печать миниатюр)" class="item_link_2 partner"><span class="sprite-partners__treasuresmimic partner-icon"></span>Сокровища Мимика</a></li><li class="item_level_2"><a href="https://vk.com/ednasmonsters?partner=dnd.su" target="_blank" title="Монстры Эдны (🎲🎲🎲)" class="item_link_2 partner"><span class="sprite-partners__ednasmonsters partner-icon"></span>Монстры Эдны</a></li><li class="item_level_2"><a href="https://discord.gg/RKzAhaQvBx?partner=dnd.su" target="_blank" title="20d20 | НРИ (Играем в НРИ, общаемся и строим сообщество, где каждый будет чувствовать себя как дома)" class="item_link_2 partner"><span class="sprite-partners__20d20 partner-icon"></span>20d20 | НРИ</a></li>    </ul>
+</li>
+<li class="item_level_1">
+
+    <a href="#" class="item_link_1 dropdown_trigger active" data-menu="menu-6">
+        <span class="item_text">Разное</span>
+			<span class="svg svg-16 svg--dropdown "><svg><use xlink:href="/beta/img/sprite.svg#dropdown"></use></svg></span>    </a>
+
+    <ul class="dropdown-list">
+
+        <li class="item_level_2">
+            <a href="/contacts/" class="item_link_2">
+					<span class="svg svg-16 svg--letter "><svg><use xlink:href="/beta/img/sprite.svg#letter"></use></svg></span>                <span class="item_text">Контакты</span>
+            </a>
+        </li>
+
+        <li class="item_level_2">
+            <a href="/support/" class="item_link_2">
+					<span class="svg svg-16 svg--coins "><svg><use xlink:href="/beta/img/sprite.svg#coins"></use></svg></span>                <span class="item_text">Помощь сайту</span>
+            </a>
+        </li>
+
+    </ul>
+</li>
+
+        </ul>
+    </nav>
+</aside>
+
+
+            <!-- CENTRAL COLUMN -->
+            <div class="center">
+                <div class="row">
+
+                    <section class="block block-100 block-page_title">
+                        <h1 class="center-page_title">
+							<a href='/homebrew/spells/1346-thunder-sphere/'>Грозовая сфера</a><span> — </span><a href='/homebrew/spells/'>Homebrew Заклинания</a>                        </h1>
+                    </section>
+
+					<section class="block block_100"><ul class="cards-list__group-menu grid-center"><li class="col-12_sm-12 group-menu__item"><a href="/spells/" class="btn btn-classic btn-sm">Официальные</a></li><li class="col-12_sm-12 group-menu__item"><a href="/homebrew/spells/" class="btn btn-homebrew btn-sm btn-active">Homebrew</a></li></ul>			<form class="search search_columns" method="get" action="/homebrew/spells/">
+			<div class="grid">
+
+            
+                    <div class="col-4_lg-6_xs-12">
+						<input type="text" data-icon="search" data-request="/request/live_search/spells/homebrew/" name="search" value="" placeholder="Поиск по разделу" class="if if-live_search filter">                    </div>
+
+                    <div class="col-4_lg-4_md-4_xs-12 collapse-sm">
+						<input type="text" data-icon="dropdown" name="level" value="[&quot;&quot;]" placeholder="Уровень" class="if if-dropdown filter" data-list="[{&quot;title&quot;:&quot;&quot;,&quot;list&quot;:[{&quot;title&quot;:&quot;\u0417\u0430\u0433\u043e\u0432\u043e\u0440&quot;,&quot;value&quot;:0},{&quot;title&quot;:&quot;1&quot;,&quot;value&quot;:1},{&quot;title&quot;:&quot;2&quot;,&quot;value&quot;:2},{&quot;title&quot;:&quot;3&quot;,&quot;value&quot;:3},{&quot;title&quot;:&quot;4&quot;,&quot;value&quot;:4},{&quot;title&quot;:&quot;5&quot;,&quot;value&quot;:5},{&quot;title&quot;:&quot;6&quot;,&quot;value&quot;:6},{&quot;title&quot;:&quot;7&quot;,&quot;value&quot;:7},{&quot;title&quot;:&quot;8&quot;,&quot;value&quot;:8},{&quot;title&quot;:&quot;9&quot;,&quot;value&quot;:9}]}]" data-buttons="select_all,clear">                    </div>
+
+                    <div class="col-4_lg-4_xs-12 collapse-sm">
+						<input type="text" data-icon="dropdown" name="class" value="[&quot;&quot;]" placeholder="Класс" class="if if-dropdown filter" data-list="[{&quot;title&quot;:&quot;&quot;,&quot;list&quot;:[{&quot;title&quot;:&quot;\u0412\u0430\u0440\u0432\u0430\u0440&quot;,&quot;value&quot;:11},{&quot;title&quot;:&quot;\u0412\u043e\u0438\u043d&quot;,&quot;value&quot;:14},{&quot;title&quot;:&quot;\u0412\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a&quot;,&quot;value&quot;:21},{&quot;title&quot;:&quot;\u0411\u0430\u0440\u0434&quot;,&quot;value&quot;:12},{&quot;title&quot;:&quot;\u0414\u0440\u0443\u0438\u0434&quot;,&quot;value&quot;:22},{&quot;title&quot;:&quot;\u0416\u0440\u0435\u0446&quot;,&quot;value&quot;:13},{&quot;title&quot;:&quot;\u0418\u0437\u043e\u0431\u0440\u0435\u0442\u0430\u0442\u0435\u043b\u044c&quot;,&quot;value&quot;:23},{&quot;title&quot;:&quot;\u041a\u043e\u043b\u0434\u0443\u043d&quot;,&quot;value&quot;:20},{&quot;title&quot;:&quot;\u041c\u043e\u043d\u0430\u0445&quot;,&quot;value&quot;:15},{&quot;title&quot;:&quot;\u041f\u0430\u043b\u0430\u0434\u0438\u043d&quot;,&quot;value&quot;:16},{&quot;title&quot;:&quot;\u041f\u043b\u0443\u0442&quot;,&quot;value&quot;:18},{&quot;title&quot;:&quot;\u0421\u043b\u0435\u0434\u043e\u043f\u044b\u0442&quot;,&quot;value&quot;:17},{&quot;title&quot;:&quot;\u0427\u0430\u0440\u043e\u0434\u0435\u0439&quot;,&quot;value&quot;:19}]}]" data-buttons="select_all,clear">                    </div>
+
+                    <div class="col-4_lg-5_xs-12 collapse">
+						<input type="text" data-icon="dropdown" name="archetype" value="[&quot;&quot;]" placeholder="Подкласс" class="if if-dropdown filter" data-list="{&quot;12&quot;:{&quot;title&quot;:&quot;\u0411\u0430\u0440\u0434&quot;,&quot;list&quot;:{&quot;100&quot;:{&quot;title&quot;:&quot;\u041a\u043e\u043b\u043b\u0435\u0433\u0438\u044f \u0434\u043e\u0431\u043b\u0435\u0441\u0442\u0438&quot;,&quot;value&quot;:100},&quot;101&quot;:{&quot;title&quot;:&quot;\u041a\u043e\u043b\u043b\u0435\u0433\u0438\u044f \u0437\u043d\u0430\u043d\u0438\u0439&quot;,&quot;value&quot;:101},&quot;102&quot;:{&quot;title&quot;:&quot;\u041a\u043e\u043b\u043b\u0435\u0433\u0438\u044f \u043c\u0435\u0447\u0435\u0439&quot;,&quot;value&quot;:102},&quot;103&quot;:{&quot;title&quot;:&quot;\u041a\u043e\u043b\u043b\u0435\u0433\u0438\u044f \u043e\u0447\u0430\u0440\u043e\u0432\u0430\u043d\u0438\u044f&quot;,&quot;value&quot;:103},&quot;104&quot;:{&quot;title&quot;:&quot;\u041a\u043e\u043b\u043b\u0435\u0433\u0438\u044f \u0448\u0451\u043f\u043e\u0442\u043e\u0432&quot;,&quot;value&quot;:104},&quot;105&quot;:{&quot;title&quot;:&quot;\u041a\u043e\u043b\u043b\u0435\u0433\u0438\u044f \u043a\u0440\u0430\u0441\u043d\u043e\u0440\u0435\u0447\u0438\u044f&quot;,&quot;value&quot;:105},&quot;106&quot;:{&quot;title&quot;:&quot;\u041a\u043e\u043b\u043b\u0435\u0433\u0438\u044f \u0441\u043e\u0437\u0438\u0434\u0430\u043d\u0438\u044f&quot;,&quot;value&quot;:106},&quot;107&quot;:{&quot;title&quot;:&quot;\u041a\u043e\u043b\u043b\u0435\u0433\u0438\u044f \u0434\u0443\u0445\u043e\u0432&quot;,&quot;value&quot;:107}}},&quot;11&quot;:{&quot;title&quot;:&quot;\u0412\u0430\u0440\u0432\u0430\u0440&quot;,&quot;list&quot;:{&quot;111&quot;:{&quot;title&quot;:&quot;\u041f\u0443\u0442\u044c \u0431\u0443\u0440\u0435\u0432\u0435\u0441\u0442\u043d\u0438\u043a\u0430&quot;,&quot;value&quot;:111},&quot;114&quot;:{&quot;title&quot;:&quot;\u041f\u0443\u0442\u044c \u0434\u0438\u043a\u043e\u0439 \u043c\u0430\u0433\u0438\u0438&quot;,&quot;value&quot;:114},&quot;291&quot;:{&quot;title&quot;:&quot;\u041f\u0443\u0442\u044c \u0432\u0435\u043b\u0438\u043a\u0430\u043d\u0430&quot;,&quot;value&quot;:291}}},&quot;14&quot;:{&quot;title&quot;:&quot;\u0412\u043e\u0438\u043d&quot;,&quot;list&quot;:{&quot;117&quot;:{&quot;title&quot;:&quot;\u041c\u0438\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0440\u044b\u0446\u0430\u0440\u044c&quot;,&quot;value&quot;:117},&quot;121&quot;:{&quot;title&quot;:&quot;\u041c\u0438\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043b\u0443\u0447\u043d\u0438\u043a&quot;,&quot;value&quot;:121},&quot;124&quot;:{&quot;title&quot;:&quot;\u041f\u0441\u0438-\u0432\u043e\u0438\u043d&quot;,&quot;value&quot;:124}}},&quot;21&quot;:{&quot;title&quot;:&quot;\u0412\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a&quot;,&quot;list&quot;:{&quot;126&quot;:{&quot;title&quot;:&quot;\u0428\u043a\u043e\u043b\u0430 \u0412\u043e\u043f\u043b\u043e\u0449\u0435\u043d\u0438\u044f&quot;,&quot;value&quot;:126},&quot;127&quot;:{&quot;title&quot;:&quot;\u0428\u043a\u043e\u043b\u0430 \u0412\u044b\u0437\u043e\u0432\u0430&quot;,&quot;value&quot;:127},&quot;129&quot;:{&quot;title&quot;:&quot;\u0428\u043a\u043e\u043b\u0430 \u041d\u0435\u043a\u0440\u043e\u043c\u0430\u043d\u0442\u0438\u0438&quot;,&quot;value&quot;:129},&quot;130&quot;:{&quot;title&quot;:&quot;\u0428\u043a\u043e\u043b\u0430 \u041e\u0433\u0440\u0430\u0436\u0434\u0435\u043d\u0438\u044f&quot;,&quot;value&quot;:130},&quot;132&quot;:{&quot;title&quot;:&quot;\u0428\u043a\u043e\u043b\u0430 \u041f\u0440\u0435\u043e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u044f&quot;,&quot;value&quot;:132},&quot;133&quot;:{&quot;title&quot;:&quot;\u0428\u043a\u043e\u043b\u0430 \u041f\u0440\u043e\u0440\u0438\u0446\u0430\u043d\u0438\u044f&quot;,&quot;value&quot;:133},&quot;135&quot;:{&quot;title&quot;:&quot;\u041c\u0430\u0433\u0438\u044f \u0445\u0440\u043e\u043d\u0443\u0440\u0433\u0438\u0438&quot;,&quot;value&quot;:135},&quot;136&quot;:{&quot;title&quot;:&quot;\u041c\u0430\u0433\u0438\u044f \u0433\u0440\u0430\u0432\u0438\u0442\u0443\u0440\u0433\u0438\u0438&quot;,&quot;value&quot;:136},&quot;137&quot;:{&quot;title&quot;:&quot;\u041e\u0440\u0434\u0435\u043d \u043f\u0438\u0441\u0446\u043e\u0432&quot;,&quot;value&quot;:137},&quot;138&quot;:{&quot;title&quot;:&quot;\u041f\u0435\u0441\u043d\u044c \u043a\u043b\u0438\u043d\u043a\u0430&quot;,&quot;value&quot;:138},&quot;216&quot;:{&quot;title&quot;:&quot;\u0422\u0435\u0445\u043d\u043e\u043c\u0430\u043d\u0442&quot;,&quot;value&quot;:216},&quot;217&quot;:{&quot;title&quot;:&quot;\u0422\u0435\u0443\u0440\u0433&quot;,&quot;value&quot;:217}}},&quot;22&quot;:{&quot;title&quot;:&quot;\u0414\u0440\u0443\u0438\u0434&quot;,&quot;list&quot;:{&quot;139&quot;:{&quot;title&quot;:&quot;\u041a\u0440\u0443\u0433 \u0437\u0435\u043c\u043b\u0438&quot;,&quot;value&quot;:139},&quot;140&quot;:{&quot;title&quot;:&quot;\u041a\u0440\u0443\u0433 \u043b\u0443\u043d\u044b&quot;,&quot;value&quot;:140},&quot;141&quot;:{&quot;title&quot;:&quot;\u041a\u0440\u0443\u0433 \u043f\u0430\u0441\u0442\u044b\u0440\u044f&quot;,&quot;value&quot;:141},&quot;142&quot;:{&quot;title&quot;:&quot;\u041a\u0440\u0443\u0433 \u0441\u043d\u043e\u0432&quot;,&quot;value&quot;:142},&quot;143&quot;:{&quot;title&quot;:&quot;\u041a\u0440\u0443\u0433 \u0434\u0438\u043a\u043e\u0433\u043e \u043e\u0433\u043d\u044f&quot;,&quot;value&quot;:143},&quot;144&quot;:{&quot;title&quot;:&quot;\u041a\u0440\u0443\u0433 \u0437\u0432\u0451\u0437\u0434&quot;,&quot;value&quot;:144},&quot;145&quot;:{&quot;title&quot;:&quot;\u041a\u0440\u0443\u0433 \u0441\u043f\u043e\u0440&quot;,&quot;value&quot;:145},&quot;244&quot;:{&quot;title&quot;:&quot;\u041a\u0440\u0443\u0433 \u043f\u043b\u043e\u0434\u043e\u0440\u043e\u0434\u0438\u044f&quot;,&quot;value&quot;:244}}},&quot;13&quot;:{&quot;title&quot;:&quot;\u0416\u0440\u0435\u0446&quot;,&quot;list&quot;:{&quot;146&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u0431\u0443\u0440\u0438&quot;,&quot;value&quot;:146},&quot;147&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u0432\u043e\u0439\u043d\u044b&quot;,&quot;value&quot;:147},&quot;148&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u0436\u0438\u0437\u043d\u0438&quot;,&quot;value&quot;:148},&quot;149&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u0437\u043d\u0430\u043d\u0438\u0439&quot;,&quot;value&quot;:149},&quot;150&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u043e\u0431\u043c\u0430\u043d\u0430&quot;,&quot;value&quot;:150},&quot;151&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u043f\u0440\u0438\u0440\u043e\u0434\u044b&quot;,&quot;value&quot;:151},&quot;152&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u0441\u0432\u0435\u0442\u0430&quot;,&quot;value&quot;:152},&quot;153&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u0441\u043c\u0435\u0440\u0442\u0438&quot;,&quot;value&quot;:153},&quot;154&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u043c\u0430\u0433\u0438\u0438&quot;,&quot;value&quot;:154},&quot;155&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u043a\u0443\u0437\u043d\u0438&quot;,&quot;value&quot;:155},&quot;156&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u0443\u043f\u043e\u043a\u043e\u0435\u043d\u0438\u044f&quot;,&quot;value&quot;:156},&quot;157&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u043c\u0438\u0440\u0430&quot;,&quot;value&quot;:157},&quot;159&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u0441\u0443\u043c\u0435\u0440\u0435\u043a&quot;,&quot;value&quot;:159},&quot;274&quot;:{&quot;title&quot;:&quot;\u0414\u043e\u043c\u0435\u043d \u0413\u043e\u0440\u043e\u0434\u0430&quot;,&quot;value&quot;:274}}},&quot;23&quot;:{&quot;title&quot;:&quot;\u0418\u0437\u043e\u0431\u0440\u0435\u0442\u0430\u0442\u0435\u043b\u044c&quot;,&quot;list&quot;:{&quot;160&quot;:{&quot;title&quot;:&quot;\u0410\u043b\u0445\u0438\u043c\u0438\u043a&quot;,&quot;value&quot;:160},&quot;161&quot;:{&quot;title&quot;:&quot;\u0410\u0440\u0442\u0438\u043b\u043b\u0435\u0440\u0438\u0441\u0442&quot;,&quot;value&quot;:161},&quot;162&quot;:{&quot;title&quot;:&quot;\u0411\u043e\u0435\u0432\u043e\u0439 \u043a\u0443\u0437\u043d\u0435\u0446&quot;,&quot;value&quot;:162},&quot;163&quot;:{&quot;title&quot;:&quot;\u0411\u0440\u043e\u043d\u043d\u0438\u043a&quot;,&quot;value&quot;:163},&quot;249&quot;:{&quot;title&quot;:&quot;\u0418\u043d\u0430\u043a\u043e\u043c\u044b\u0441\u043b\u044f\u0449\u0438\u0439&quot;,&quot;value&quot;:249}}},&quot;20&quot;:{&quot;title&quot;:&quot;\u041a\u043e\u043b\u0434\u0443\u043d&quot;,&quot;list&quot;:{&quot;164&quot;:{&quot;title&quot;:&quot;\u0410\u0440\u0445\u0438\u0444\u0435\u044f&quot;,&quot;value&quot;:164},&quot;165&quot;:{&quot;title&quot;:&quot;\u0418\u0441\u0447\u0430\u0434\u0438\u0435&quot;,&quot;value&quot;:165},&quot;166&quot;:{&quot;title&quot;:&quot;\u0412\u0435\u043b\u0438\u043a\u0438\u0439 \u0414\u0440\u0435\u0432\u043d\u0438\u0439&quot;,&quot;value&quot;:166},&quot;167&quot;:{&quot;title&quot;:&quot;\u0411\u0435\u0441\u0441\u043c\u0435\u0440\u0442\u043d\u044b\u0439&quot;,&quot;value&quot;:167},&quot;168&quot;:{&quot;title&quot;:&quot;\u0412\u0435\u0434\u044c\u043c\u043e\u0432\u0441\u043a\u043e\u0439 \u043a\u043b\u0438\u043d\u043e\u043a&quot;,&quot;value&quot;:168},&quot;169&quot;:{&quot;title&quot;:&quot;\u041d\u0435\u0431\u043e\u0436\u0438\u0442\u0435\u043b\u044c&quot;,&quot;value&quot;:169},&quot;170&quot;:{&quot;title&quot;:&quot;\u0411\u0435\u0437\u0434\u043e\u043d\u043d\u044b\u0439&quot;,&quot;value&quot;:170},&quot;171&quot;:{&quot;title&quot;:&quot;\u0413\u0435\u043d\u0438\u0439&quot;,&quot;value&quot;:171},&quot;172&quot;:{&quot;title&quot;:&quot;\u041d\u0435\u0436\u0438\u0442\u044c&quot;,&quot;value&quot;:172},&quot;279&quot;:{&quot;title&quot;:&quot;\u041f\u0440\u0438\u0437\u0440\u0430\u043a \u0432 \u041c\u0430\u0448\u0438\u043d\u0435&quot;,&quot;value&quot;:279}}},&quot;15&quot;:{&quot;title&quot;:&quot;\u041c\u043e\u043d\u0430\u0445&quot;,&quot;list&quot;:{&quot;174&quot;:{&quot;title&quot;:&quot;\u041f\u0443\u0442\u044c \u0442\u0435\u043d\u0438&quot;,&quot;value&quot;:174},&quot;175&quot;:{&quot;title&quot;:&quot;\u041f\u0443\u0442\u044c \u0447\u0435\u0442\u044b\u0440\u0451\u0445 \u0441\u0442\u0438\u0445\u0438\u0439&quot;,&quot;value&quot;:175},&quot;176&quot;:{&quot;title&quot;:&quot;\u041f\u0443\u0442\u044c \u0434\u043e\u043b\u0433\u043e\u0439 \u0441\u043c\u0435\u0440\u0442\u0438&quot;,&quot;value&quot;:176},&quot;177&quot;:{&quot;title&quot;:&quot;\u041f\u0443\u0442\u044c \u043a\u0435\u043d\u0441\u044d\u044f&quot;,&quot;value&quot;:177}}},&quot;16&quot;:{&quot;title&quot;:&quot;\u041f\u0430\u043b\u0430\u0434\u0438\u043d&quot;,&quot;list&quot;:{&quot;185&quot;:{&quot;title&quot;:&quot;\u041a\u043b\u044f\u0442\u0432\u0430 \u043c\u0435\u0441\u0442\u0438&quot;,&quot;value&quot;:185},&quot;186&quot;:{&quot;title&quot;:&quot;\u041a\u043b\u044f\u0442\u0432\u043e\u043f\u0440\u0435\u0441\u0442\u0443\u043f\u043d\u0438\u043a&quot;,&quot;value&quot;:186},&quot;187&quot;:{&quot;title&quot;:&quot;\u041a\u043b\u044f\u0442\u0432\u0430 \u043a\u043e\u0440\u043e\u043d\u044b&quot;,&quot;value&quot;:187},&quot;189&quot;:{&quot;title&quot;:&quot;\u041a\u043b\u044f\u0442\u0432\u0430 \u043f\u043e\u043a\u043e\u0440\u0435\u043d\u0438\u044f&quot;,&quot;value&quot;:189},&quot;190&quot;:{&quot;title&quot;:&quot;\u041a\u043b\u044f\u0442\u0432\u0430 \u0441\u043b\u0430\u0432\u044b&quot;,&quot;value&quot;:190}}},&quot;18&quot;:{&quot;title&quot;:&quot;\u041f\u043b\u0443\u0442&quot;,&quot;list&quot;:{&quot;194&quot;:{&quot;title&quot;:&quot;\u041c\u0438\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043b\u043e\u0432\u043a\u0430\u0447&quot;,&quot;value&quot;:194}}},&quot;17&quot;:{&quot;title&quot;:&quot;\u0421\u043b\u0435\u0434\u043e\u043f\u044b\u0442&quot;,&quot;list&quot;:{&quot;202&quot;:{&quot;title&quot;:&quot;\u041f\u043e\u0432\u0435\u043b\u0438\u0442\u0435\u043b\u044c \u0437\u0432\u0435\u0440\u0435\u0439&quot;,&quot;value&quot;:202},&quot;203&quot;:{&quot;title&quot;:&quot;\u0421\u0442\u0440\u0430\u043d\u043d\u0438\u043a \u0433\u043e\u0440\u0438\u0437\u043e\u043d\u0442\u0430&quot;,&quot;value&quot;:203},&quot;204&quot;:{&quot;title&quot;:&quot;\u0421\u0443\u043c\u0440\u0430\u0447\u043d\u044b\u0439 \u043e\u0445\u043e\u0442\u043d\u0438\u043a&quot;,&quot;value&quot;:204},&quot;205&quot;:{&quot;title&quot;:&quot;\u0423\u0431\u0438\u0439\u0446\u0430 \u043c\u043e\u043d\u0441\u0442\u0440\u043e\u0432&quot;,&quot;value&quot;:205},&quot;206&quot;:{&quot;title&quot;:&quot;\u0421\u0442\u0440\u0430\u043d\u043d\u0438\u043a \u0444\u0435\u0439&quot;,&quot;value&quot;:206},&quot;207&quot;:{&quot;title&quot;:&quot;\u0425\u0440\u0430\u043d\u0438\u0442\u0435\u043b\u044c \u0440\u043e\u044f&quot;,&quot;value&quot;:207},&quot;208&quot;:{&quot;title&quot;:&quot;\u041d\u0430\u0435\u0437\u0434\u043d\u0438\u043a \u043d\u0430 \u0434\u0440\u0435\u0439\u043a\u0435&quot;,&quot;value&quot;:208}}},&quot;19&quot;:{&quot;title&quot;:&quot;\u0427\u0430\u0440\u043e\u0434\u0435\u0439&quot;,&quot;list&quot;:{&quot;209&quot;:{&quot;title&quot;:&quot;\u041d\u0430\u0441\u043b\u0435\u0434\u0438\u0435 \u0434\u0440\u0430\u043a\u043e\u043d\u044c\u0435\u0439 \u043a\u0440\u043e\u0432\u0438&quot;,&quot;value&quot;:209},&quot;210&quot;:{&quot;title&quot;:&quot;\u0414\u0438\u043a\u0430\u044f \u043c\u0430\u0433\u0438\u044f&quot;,&quot;value&quot;:210},&quot;211&quot;:{&quot;title&quot;:&quot;\u0411\u043e\u0436\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u0430\u044f \u0434\u0443\u0448\u0430&quot;,&quot;value&quot;:211},&quot;212&quot;:{&quot;title&quot;:&quot;\u0422\u0435\u043d\u0435\u0432\u0430\u044f \u043c\u0430\u0433\u0438\u044f&quot;,&quot;value&quot;:212},&quot;213&quot;:{&quot;title&quot;:&quot;\u0428\u0442\u043e\u0440\u043c\u043e\u0432\u043e\u0435 \u043a\u043e\u043b\u0434\u043e\u0432\u0441\u0442\u0432\u043e&quot;,&quot;value&quot;:213},&quot;214&quot;:{&quot;title&quot;:&quot;\u0410\u0431\u0435\u0440\u0440\u0430\u043d\u0442\u043d\u044b\u0439 \u0440\u0430\u0437\u0443\u043c&quot;,&quot;value&quot;:214},&quot;215&quot;:{&quot;title&quot;:&quot;\u0417\u0430\u0432\u043e\u0434\u043d\u0430\u044f \u0434\u0443\u0448\u0430&quot;,&quot;value&quot;:215},&quot;262&quot;:{&quot;title&quot;:&quot;\u0417\u0435\u043b\u0451\u043d\u0430\u044f \u043a\u0440\u043e\u0432\u044c&quot;,&quot;value&quot;:262},&quot;286&quot;:{&quot;title&quot;:&quot;\u041b\u0443\u043d\u043d\u043e\u0435 \u0447\u0430\u0440\u043e\u0434\u0435\u0439\u0441\u0442\u0432\u043e&quot;,&quot;value&quot;:286},&quot;288&quot;:{&quot;title&quot;:&quot;\u0414\u0443\u0448\u0430 \u0444\u0435\u043d\u0438\u043a\u0441\u0430&quot;,&quot;value&quot;:288},&quot;290&quot;:{&quot;title&quot;:&quot;\u041c\u0430\u0433\u0438\u044f \u043c\u043e\u0440\u044f&quot;,&quot;value&quot;:290}}}}" data-buttons="select_all,clear">                    </div>
+
+                    <div class="col-4_lg-5_xs-12 collapse-xl">
+                        <input type="text" data-icon="dropdown" name="school" value="[&quot;&quot;]" placeholder="Школа" class="if if-dropdown filter" data-list="[{&quot;title&quot;:&quot;&quot;,&quot;list&quot;:[{&quot;title&quot;:&quot;\u0412\u043e\u043f\u043b\u043e\u0449\u0435\u043d\u0438\u0435&quot;,&quot;value&quot;:1},{&quot;title&quot;:&quot;\u0412\u044b\u0437\u043e\u0432&quot;,&quot;value&quot;:2},{&quot;title&quot;:&quot;\u0418\u043b\u043b\u044e\u0437\u0438\u044f&quot;,&quot;value&quot;:3},{&quot;title&quot;:&quot;\u041d\u0435\u043a\u0440\u043e\u043c\u0430\u043d\u0442\u0438\u044f&quot;,&quot;value&quot;:4},{&quot;title&quot;:&quot;\u041e\u0433\u0440\u0430\u0436\u0434\u0435\u043d\u0438\u0435&quot;,&quot;value&quot;:5},{&quot;title&quot;:&quot;\u041e\u0447\u0430\u0440\u043e\u0432\u0430\u043d\u0438\u0435&quot;,&quot;value&quot;:6},{&quot;title&quot;:&quot;\u041f\u0440\u0435\u043e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0435&quot;,&quot;value&quot;:7},{&quot;title&quot;:&quot;\u041f\u0440\u043e\u0440\u0438\u0446\u0430\u043d\u0438\u0435&quot;,&quot;value&quot;:8}]}]" data-buttons="select_all,clear">                    </div>
+
+                    <div class="col-4_lg-6_xs-12 collapse-xl">
+						<input type="text" data-icon="dropdown" name="source" value="[&quot;&quot;]" placeholder="Источник" class="if if-dropdown filter" data-list="{&quot;80&quot;:{&quot;title&quot;:&quot;Unearthed Arcana&quot;,&quot;list&quot;:{&quot;74&quot;:{&quot;title&quot;:&quot;Unearthed Arcana&quot;,&quot;value&quot;:118},&quot;75&quot;:{&quot;title&quot;:&quot;DnD One&quot;,&quot;value&quot;:209},&quot;76&quot;:{&quot;title&quot;:&quot;Modern Magic&quot;,&quot;value&quot;:166},&quot;77&quot;:{&quot;title&quot;:&quot;Wonders of the Multiverse&quot;,&quot;value&quot;:172}}},&quot;999&quot;:{&quot;title&quot;:&quot;Homebrew&quot;,&quot;list&quot;:{&quot;78&quot;:{&quot;title&quot;:&quot;Homebrew&quot;,&quot;value&quot;:999},&quot;87&quot;:{&quot;title&quot;:&quot;Book of Lost Spells&quot;,&quot;value&quot;:150},&quot;88&quot;:{&quot;title&quot;:&quot;Chronicles of Eberron&quot;,&quot;value&quot;:185},&quot;92&quot;:{&quot;title&quot;:&quot;Deep Magic&quot;,&quot;value&quot;:163},&quot;93&quot;:{&quot;title&quot;:&quot;Dungeon Masters Guild&quot;,&quot;value&quot;:184},&quot;100&quot;:{&quot;title&quot;:&quot;Grim Hollow&quot;,&quot;value&quot;:170},&quot;102&quot;:{&quot;title&quot;:&quot;Humblewood Campaign Setting&quot;,&quot;value&quot;:222},&quot;103&quot;:{&quot;title&quot;:&quot;laserllama&quot;,&quot;value&quot;:179},&quot;104&quot;:{&quot;title&quot;:&quot;Matt Mercer \/ Critical Role&quot;,&quot;value&quot;:147},&quot;105&quot;:{&quot;title&quot;:&quot;Midgard Heroes Handbook&quot;,&quot;value&quot;:156},&quot;107&quot;:{&quot;title&quot;:&quot;Midgard Worldbook&quot;,&quot;value&quot;:162},&quot;112&quot;:{&quot;title&quot;:&quot;Ryoko&#039;s guide to the yokai realms&quot;,&quot;value&quot;:210},&quot;113&quot;:{&quot;title&quot;:&quot;Steinhardt&#039;s Guide to the Eldritch Hunt&quot;,&quot;value&quot;:192},&quot;114&quot;:{&quot;title&quot;:&quot;Sprouting Chaos&quot;,&quot;value&quot;:104},&quot;116&quot;:{&quot;title&quot;:&quot;Tal&#039;Dorei Campaign Setting Reborn&quot;,&quot;value&quot;:165},&quot;118&quot;:{&quot;title&quot;:&quot;Technomancer&#039;s Textbook&quot;,&quot;value&quot;:136},&quot;120&quot;:{&quot;title&quot;:&quot;Valda&#039;s Spire of Secrets&quot;,&quot;value&quot;:190}}}}" data-buttons="select_all,clear">                    </div>
+
+                    <div class="col-3_lg-4_xs-12 collapse">
+						<input type="text" data-icon="dropdown" name="concentration" value="[&quot;&quot;]" placeholder="Концентрация" class="if if-dropdown filter" data-list="[{&quot;title&quot;:&quot;&quot;,&quot;list&quot;:[{&quot;title&quot;:&quot;\u0422\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f&quot;,&quot;value&quot;:2},{&quot;title&quot;:&quot;\u041d\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f&quot;,&quot;value&quot;:1}]}]" data-single="true" data-buttons="clear">                    </div>
+
+                    <div class="col-3_lg-3_xs-12 collapse">
+						<input type="text" data-icon="dropdown" name="ritual" value="[&quot;&quot;]" placeholder="Ритуал" class="if if-dropdown filter" data-list="[{&quot;title&quot;:&quot;&quot;,&quot;list&quot;:[{&quot;title&quot;:&quot;\u0420\u0438\u0442\u0443\u0430\u043b&quot;,&quot;value&quot;:2},{&quot;title&quot;:&quot;\u041d\u0435 \u0440\u0438\u0442\u0443\u0430\u043b&quot;,&quot;value&quot;:1}]}]" data-single="true" data-buttons="clear">                    </div>
+
+                    <div class="col-3_lg-5_xs-12 collapse">
+						<input type="text" data-icon="dropdown" name="components" value="[&quot;&quot;]" placeholder="Компоненты" class="if if-dropdown filter" data-list="[{&quot;title&quot;:&quot;&quot;,&quot;list&quot;:[{&quot;title&quot;:&quot;\u0412\u0435\u0440\u0431\u0430\u043b\u044c\u043d\u044b\u0439&quot;,&quot;value&quot;:&quot;v&quot;},{&quot;title&quot;:&quot;\u0421\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439&quot;,&quot;value&quot;:&quot;s&quot;},{&quot;title&quot;:&quot;\u041c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044c\u043d\u044b\u0439&quot;,&quot;value&quot;:&quot;m&quot;},{&quot;title&quot;:&quot;\u0411\u0435\u0437 \u0432\u0435\u0440\u0431\u0430\u043b\u044c\u043d\u043e\u0433\u043e&quot;,&quot;value&quot;:&quot;-v&quot;},{&quot;title&quot;:&quot;\u0411\u0435\u0437 \u0441\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e&quot;,&quot;value&quot;:&quot;-s&quot;},{&quot;title&quot;:&quot;\u0411\u0435\u0437 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e&quot;,&quot;value&quot;:&quot;-m&quot;}]}]" data-buttons="clear">                    </div>
+
+                    <div class="col-4_lg-6_xs-12 collapse">
+						<input type="text" data-icon="dropdown" name="casttime" value="[&quot;&quot;]" placeholder="Время накладывания" class="if if-dropdown filter" data-list="[{&quot;title&quot;:&quot;&quot;,&quot;list&quot;:[{&quot;title&quot;:&quot;\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435&quot;,&quot;value&quot;:&quot;action&quot;},{&quot;title&quot;:&quot;\u0411\u043e\u043d\u0443\u0441\u043d\u043e\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435&quot;,&quot;value&quot;:&quot;bonus_action&quot;},{&quot;title&quot;:&quot;\u0420\u0435\u0430\u043a\u0446\u0438\u044f&quot;,&quot;value&quot;:&quot;reaction&quot;},{&quot;title&quot;:&quot;\u041c\u0438\u043d\u0443\u0442\u044b&quot;,&quot;value&quot;:&quot;minute&quot;},{&quot;title&quot;:&quot;\u0427\u0430\u0441\u044b&quot;,&quot;value&quot;:&quot;hour&quot;}]}]" data-single="true" data-buttons="clear">                    </div>
+
+                    <div class="col-4_lg-6_xs-12 collapse">
+						<input type="text" data-icon="dropdown" name="damtype" value="[&quot;&quot;]" placeholder="Наносимый урон" class="if if-dropdown filter" data-list="[{&quot;title&quot;:&quot;&quot;,&quot;list&quot;:[{&quot;title&quot;:&quot;\u0414\u0440\u043e\u0431\u044f\u0449\u0438\u0439&quot;,&quot;value&quot;:10},{&quot;title&quot;:&quot;\u041a\u043e\u043b\u044e\u0449\u0438\u0439&quot;,&quot;value&quot;:12},{&quot;title&quot;:&quot;\u0420\u0443\u0431\u044f\u0449\u0438\u0439&quot;,&quot;value&quot;:11},{&quot;title&quot;:&quot;\u0417\u0432\u0443\u043a&quot;,&quot;value&quot;:18},{&quot;title&quot;:&quot;\u0418\u0437\u043b\u0443\u0447\u0435\u043d\u0438\u0435&quot;,&quot;value&quot;:19},{&quot;title&quot;:&quot;\u041a\u0438\u0441\u043b\u043e\u0442\u0430&quot;,&quot;value&quot;:17},{&quot;title&quot;:&quot;\u041d\u0435\u043a\u0440\u043e\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u044d\u043d\u0435\u0440\u0433\u0438\u044f&quot;,&quot;value&quot;:21},{&quot;title&quot;:&quot;\u041e\u0433\u043e\u043d\u044c&quot;,&quot;value&quot;:13},{&quot;title&quot;:&quot;\u041f\u0441\u0438\u0445\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u044d\u043d\u0435\u0440\u0433\u0438\u044f&quot;,&quot;value&quot;:22},{&quot;title&quot;:&quot;\u0421\u0438\u043b\u043e\u0432\u043e\u0435 \u043f\u043e\u043b\u0435&quot;,&quot;value&quot;:20},{&quot;title&quot;:&quot;\u0425\u043e\u043b\u043e\u0434&quot;,&quot;value&quot;:14},{&quot;title&quot;:&quot;\u042d\u043b\u0435\u043a\u0442\u0440\u0438\u0447\u0435\u0441\u0442\u0432\u043e&quot;,&quot;value&quot;:15},{&quot;title&quot;:&quot;\u042f\u0434&quot;,&quot;value&quot;:16}]}]" data-buttons="clear">                    </div>
+
+					
+                    <div class="col-3_lg-6_xs-12 collapse">
+						<input type="checkbox" title="Исключить из выборки заклинания, добавленные классам в TCE" name="disableTasha" value="1" placeholder="Исключить TCE" class="if if-checkbox filter">                    </div>
+
+                    <div class="col-4_lg-6_xs-12" >
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-gray btn-shrink btn-drop" onclick="toggleSearch(this)" title="Больше фильтров">	<span class="svg svg-16 svg--dropdown "><svg><use xlink:href="/beta/img/sprite.svg#dropdown"></use></svg></span></button>
+                            <button type="button" class="btn btn-orange btn-shrink" title="Сброс" onclick="resetSearch()">	<span class="svg svg-16 svg--cross "><svg><use xlink:href="/beta/img/sprite.svg#cross"></use></svg></span></button>
+                            <button type="submit" class="btn btn-green btn-grow">Поиск</button>
+                        </div>
+                    </div>
+
+					            </div>
+			</form>
+            
+
+
+
+<div class='paper-1 card active card__group-homebrew card__category-spells' data-id='spells:1346' itemscope itemtype='https://schema.org/Article' >
+	<div class='card-wrapper'>
+ <div class="private-card">
+	Карточка «<strong>Грозовая сфера [Thunder sphere]</strong>» - приватная. Для ее просмотра нужно авторизоваться.
+</div>
+	</div>
+</div>
+</section>                </div>
+            </div>
+            <!---->
+        </div>
+    </main>
+	<footer>
+    <div class="wrapper">
+        <a href="https://dnd.su">DnD.su</a> © 2017 - 2025. | По&nbsp;вопросам сотрудничества: <a href="javascript:void(0)" class="show-email">показать&nbsp;email</a>
+    </div>
+</footer>
+
+<script type="text/javascript">const COMPENDIUM = {"bestiary":{"alignment":{"lg":"\u0417\u0430\u043a\u043e\u043d\u043d\u043e-\u0434\u043e\u0431\u0440\u044b\u0439","ng":"\u041d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u043e-\u0434\u043e\u0431\u0440\u044b\u0439","cg":"\u0425\u0430\u043e\u0442\u0438\u0447\u043d\u043e-\u0434\u043e\u0431\u0440\u044b\u0439","ln":"\u0417\u0430\u043a\u043e\u043d\u043d\u043e-\u043d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u044b\u0439","n":"\u041d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u044b\u0439","cn":"\u0425\u0430\u043e\u0442\u0438\u0447\u043d\u043e-\u043d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u044b\u0439","le":"\u0417\u0430\u043a\u043e\u043d\u043d\u043e-\u0437\u043b\u043e\u0439","ne":"\u041d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u043e-\u0437\u043b\u043e\u0439","ce":"\u0425\u0430\u043e\u0442\u0438\u0447\u043d\u043e-\u0437\u043b\u043e\u0439","none":"\u0411\u0435\u0437 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u044f","any":"\u041b\u044e\u0431\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435"},"alignment_union":{"ce.cg.cn.le.lg.ln.n.ne.ng":"\u041b\u044e\u0431\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435","ce.le.ne":"\u041b\u044e\u0431\u043e\u0435 \u0437\u043b\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435","cg.lg.ng":"\u041b\u044e\u0431\u043e\u0435 \u0434\u043e\u0431\u0440\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435","cn.ln.n.ne.ng":"\u041b\u044e\u0431\u043e\u0435 \u043d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435","ce.cg.cn":"\u041b\u044e\u0431\u043e\u0435 \u0445\u0430\u043e\u0442\u0438\u0447\u043d\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435","le.lg.ln":"\u041b\u044e\u0431\u043e\u0435 \u0437\u0430\u043a\u043e\u043d\u043d\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435","ce.cn.le.ln.n.ne":"\u041b\u044e\u0431\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435 \u043a\u0440\u043e\u043c\u0435 \u0434\u043e\u0431\u0440\u043e\u0433\u043e","ce.cg.cn.n.ne.ng":"\u041b\u044e\u0431\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435 \u043a\u0440\u043e\u043c\u0435 \u0437\u0430\u043a\u043e\u043d\u043d\u043e\u0433\u043e","cg.cn.lg.ln.n.ng":"\u041b\u044e\u0431\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435 \u043a\u0440\u043e\u043c\u0435 \u0437\u043b\u043e\u0433\u043e","le.lg.ln.n.ne.ng":"\u041b\u044e\u0431\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435 \u043a\u0440\u043e\u043c\u0435 \u0445\u0430\u043e\u0442\u0438\u0447\u043d\u043e\u0433\u043e","ce.cg.le.lg":"\u041b\u044e\u0431\u043e\u0435 \u043c\u0438\u0440\u043e\u0432\u043e\u0437\u0437\u0440\u0435\u043d\u0438\u0435 \u043a\u0440\u043e\u043c\u0435 \u043d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u043e\u0433\u043e"},"damage_types":{"10":"\u0414\u0440\u043e\u0431\u044f\u0449\u0438\u0439","12":"\u041a\u043e\u043b\u044e\u0449\u0438\u0439","11":"\u0420\u0443\u0431\u044f\u0449\u0438\u0439","18":"\u0417\u0432\u0443\u043a","19":"\u0418\u0437\u043b\u0443\u0447\u0435\u043d\u0438\u0435","17":"\u041a\u0438\u0441\u043b\u043e\u0442\u0430","21":"\u041d\u0435\u043a\u0440\u043e\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u044d\u043d\u0435\u0440\u0433\u0438\u044f","13":"\u041e\u0433\u043e\u043d\u044c","22":"\u041f\u0441\u0438\u0445\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u044d\u043d\u0435\u0440\u0433\u0438\u044f","20":"\u0421\u0438\u043b\u043e\u0432\u043e\u0435 \u043f\u043e\u043b\u0435","14":"\u0425\u043e\u043b\u043e\u0434","15":"\u042d\u043b\u0435\u043a\u0442\u0440\u0438\u0447\u0435\u0441\u0442\u0432\u043e","16":"\u042f\u0434"},"damage_types_tags":{"nm":"\u041d\u0435\u043c\u0430\u0433\u0438\u0447.","ns":"\u041d\u0435\u043f\u043e\u0441\u0435\u0440\u0435\u0431.","na":"\u041d\u0435\u0430\u0434\u0430\u043c\u0430\u043d\u0442.","m":"\u041c\u0430\u0433\u0438\u0447.","a":"\u0410\u0442\u0430\u043a\u0430"}},"eng_to_ru":{"f":"\u0430",",":"\u0431","d":"\u0432","u":"\u0433","l":"\u0434","t":"\u0435","`":"\u0451",";":"\u0436","p":"\u0437","b":"\u0438","q":"\u0439","r":"\u043a","k":"\u043b","v":"\u043c","y":"\u043d","j":"\u043e","g":"\u043f","h":"\u0440","c":"\u0441","n":"\u0442","e":"\u0443","a":"\u0444","\\[":"\u0445","w":"\u0446","x":"\u0447","i":"\u0448","o":"\u0449","m":"\u044c","s":"\u044b","\\]":"\u044a","'":"\u044d","\\.":"\u044e","z":"\u044f"},"ru_to_eng":{"\u0430":"f","\u0431":",","\u0432":"d","\u0433":"u","\u0434":"l","\u0435":"t","\u0451":"`","\u0436":";","\u0437":"p","\u0438":"b","\u0439":"q","\u043a":"r","\u043b":"k","\u043c":"v","\u043d":"y","\u043e":"j","\u043f":"g","\u0440":"h","\u0441":"c","\u0442":"n","\u0443":"e","\u0444":"a","\u0445":"\\[","\u0446":"w","\u0447":"x","\u0448":"i","\u0449":"o","\u044c":"m","\u044b":"s","\u044a":"\\]","\u044d":"'","\u044e":"\\.","\u044f":"z"}};</script>
+<script type="text/javascript"  src="/beta/js/pack.common.min.js?v=3.0.130"></script>
+<script type="text/javascript"  src="/beta/js/common.min.js?v=3.0.130"></script>
+<script type="text/javascript"  src="/ennin/common.min.js?v=3.0.130"></script>
+<script type="text/javascript"  src="/beta/js/script.typos.min.js?v=3.0.130"></script>
+<script type="text/javascript"  src="/beta/js/user.min.js?v=3.0.130"></script>
+<script type="text/javascript" > (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)}; m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}) (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym"); ym(42419409, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true }); </script> <noscript><div><img src="https://mc.yandex.ru/watch/42419409" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<script type="text/javascript">let ALERTS = [];</script>
+
+</body>
+</html>
