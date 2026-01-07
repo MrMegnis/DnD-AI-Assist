@@ -1,27 +1,43 @@
 import os
 from qdrant_client import QdrantClient
-from sentence_transformers import SentenceTransformer
 
-QDRANT_PATH = os.path.join(os.getcwd(), "qdrant_db")
+from fastembed import SparseTextEmbedding
+from sentence_transformers import SentenceTransformer
+from qdrant_client.http import models
+
+QDRANT_PATH = os.path.join(os.getcwd(), "DND_db")
 COLLECTION_NAME = "dnd_collection"
 MODEL_NAME = "intfloat/multilingual-e5-small"
 
+DENSE_VECTOR_NAME = "dense"
+SPARSE_VECTOR_NAME = "sparse"
 
-def search(query_text, category_filter=None):
+
+def search(query_text, category_filter=None, limit=5):
     # 1. Подключаемся
     client = QdrantClient(path=QDRANT_PATH)
-    model = SentenceTransformer(MODEL_NAME)
+    dense_model = SentenceTransformer("intfloat/multilingual-e5-small")
+    sparse_model = SparseTextEmbedding(model_name="Qdrant/bm25")
 
     print(f"\n❓ Вопрос: {query_text}")
 
     # 2. Превращаем вопрос в вектор
-    query_vector = model.encode(query_text).tolist()
-    print(query_vector)
+    dense_query_input = f"query: {query_text}"
+    dense_vector = dense_model.encode(dense_query_input).tolist()
+
+    # B. Sparse (Ключевые слова): Просто текст
+    sparse_result = list(sparse_model.embed([query_text]))[0]
+
+    # Преобразуем результат fastembed в формат Qdrant
+    sparse_vector = models.SparseVector(
+        indices=sparse_result.indices.tolist(),
+        values=sparse_result.values.tolist()
+    )
+
 
     # 3. Настройка фильтра (если нужен)
     query_filter = None
     if category_filter:
-        from qdrant_client.http import models
         query_filter = models.Filter(
             must=[
                 models.FieldCondition(
@@ -32,17 +48,31 @@ def search(query_text, category_filter=None):
         )
 
     # 4. Поиск
-    hits = client.query_points(
+    search_result = client.query_points(
         collection_name=COLLECTION_NAME,
-        query=query_vector,
-        query_filter=query_filter,
-        with_payload=True,
-        limit=10
-    ).points
+        prefetch=[
+            # Подзапрос 1: Ищем по Dense вектору (смысл)
+            models.Prefetch(
+                query=dense_vector,
+                using=DENSE_VECTOR_NAME,
+                filter=query_filter,  # Фильтр нужно дублировать в каждый prefetch
+                limit=limit * 2,  # Берем с запасом для пересортировки
+            ),
+            # Подзапрос 2: Ищем по Sparse вектору (ключевые слова)
+            models.Prefetch(
+                query=sparse_vector,
+                using=SPARSE_VECTOR_NAME,
+                filter=query_filter,
+                limit=limit * 2,
+            ),
+        ],
+        # Объединяем через RRF (Reciprocal Rank Fusion)
+        query=models.FusionQuery(fusion=models.Fusion.RRF),
+        limit=limit,
+    )
 
     # 5. Вывод
-    print(hits)
-    for hit in hits:
+    for hit in search_result.points:
         print(hit)
         score = hit.score
         payload = hit.payload
@@ -55,7 +85,7 @@ def search(query_text, category_filter=None):
 
 if __name__ == "__main__":
     # Тесты
-    search("Умение воина на 3 уровне")
+    search("Умение воина на 2 уровне")
     # search("Заклинание руки Хадара", category_filter="spells")
     # search("Какое оружие использует Паладин?")
 

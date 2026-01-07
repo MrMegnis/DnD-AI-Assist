@@ -5,7 +5,7 @@ class ClassParser(BaseParser):
     def parse(self, html: str, url: str) -> dict:
         soup = self._get_soup(html)
 
-        title = soup.find("h1")
+        title = soup.find("title")
         title_text = self._clean_text(title.text) if title else "Unknown Class"
 
         # Контент классов обычно лежит в .page-content или .card-body

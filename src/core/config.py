@@ -4,6 +4,8 @@ import os
 class Settings:
     BASE_URL = "https://dnd.su"
     SITEMAP_URL = "https://dnd.su/sitemap.xml"
+    QDRANT_PATH = os.path.join(os.getcwd(), "DND_db")
+    COLLECTION_NAME = "dnd_collection"
 
     # Куда сохранять данные
     DATA_DIR = os.path.join(os.getcwd(), "data", "raw")
