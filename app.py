@@ -62,6 +62,15 @@ def get_rag_service():
             dense_vec_name="dense",
             sparse_vec_name="sparse"
         )
+        print("loading env from streamlit file")
+        try:
+            if st.secrets["GROQ_API_KEY"]:
+                st.write(
+                    "Has environment variables been set:",
+                    os.environ["GROQ_API_KEY"] == st.secrets["GROQ_API_KEY"],
+                )
+        except Exception as e:
+            print("Cannot load streamlit env")
 
         groq_api_key = os.getenv("GROQ_API_KEY")
 
