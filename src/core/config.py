@@ -13,10 +13,31 @@ class Settings:
     # Фильтры URL (что мы хотим парсить)
     # Ключ = категория для БД, Значение = подстрока в URL
     URL_FILTERS = {
-        "spells": "/spells/",
-        "classes": "/class/",
-        "articles": "/articles/newbie/"
+        # "spells": "/spells/",
+        # "classes": "/class/",
+        "articles": "/articles/newbie/",
+        "articles_mechanics": "/articles/mechanics/",
+        "articles_inventory": "/articles/inventory/",
     }
+    EXTRA_HUBS = [
+        {
+            "url": "/articles/newbie/",
+            "category": "articles",
+            "selector": "a.item-link"
+        },
+
+        {
+            "url": "/articles/mechanics/",
+            "category": "articles",
+            "selector": "a.item-link"
+        },
+
+        {
+            "url": "/articles/inventory/",
+            "category": "articles",
+            "selector": "a.item-link"
+        },
+    ]
 
 
 settings = Settings()

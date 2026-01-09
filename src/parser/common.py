@@ -7,7 +7,7 @@ class CommonParser(BaseParser):
 
     def parse(self, html: str, url: str) -> dict:
         soup = self._get_soup(html)
-        title = soup.find("h1")
+        title = soup.find("title")
         title_text = self._clean_text(title.text) if title else "Unknown"
 
         content_div = soup.find(class_="page-content") or soup.find("article") or soup.body

@@ -6,6 +6,7 @@ import json
 import os
 import random
 import time
+from urllib.parse import urljoin
 
 from src.core.config import settings
 from src.parser.factory import ParserFactory
@@ -64,6 +65,57 @@ class Crawler:
         logger.info(f"Filtered down to {len(links)} target URLs")
         return links
 
+    async def get_extra_links(self, session):
+        """Сканирует страницы-хабы из конфига и достает оттуда ссылки"""
+        extra_links = {}
+
+        if not hasattr(settings, "EXTRA_HUBS") or not settings.EXTRA_HUBS:
+            return extra_links
+
+        logger.info(f"Processing {len(settings.EXTRA_HUBS)} extra hub pages...")
+
+        for hub in settings.EXTRA_HUBS:
+            url = urljoin(settings.BASE_URL, hub["url"])
+            category = hub["category"]
+            selector = hub["selector"]
+
+            logger.info(f"Scanning hub: {url}")
+            html = await self.fetch(session, url)
+
+            if not html:
+                continue
+
+            soup = BeautifulSoup(html, "lxml")
+
+            # Ищем все ссылки по селектору
+            found_tags = soup.select(selector)
+            count = 0
+
+            for tag in found_tags:
+                href = tag.get("href")
+                if not href:
+                    continue
+
+                # Превращаем относительную ссылку в абсолютную
+                # было: /articles/123-name/ -> стало: https://dnd.su/articles/123-name/
+                full_url = urljoin(url, href)
+
+                # Фильтрация мусора (иногда попадаются ссылки на комментарии #comments)
+                if "#" in full_url:
+                    full_url = full_url.split("#")[0]
+
+                # Простая проверка, чтобы не хватать левые ссылки (на админку или другие сайты)
+                if "dnd.su" in full_url:
+                    extra_links[full_url] = category
+                    count += 1
+
+            logger.info(f"Found {count} links in {url}")
+
+            # Небольшая пауза, чтобы не дудосить, если хабов много
+            await asyncio.sleep(1)
+
+        return extra_links
+
     async def process_url(self, session, url, category, retry=1):
         """Скачивает страницу, парсит и сохраняет в JSON"""
         # logger.info(f"Start parsing: {url}")
@@ -83,8 +135,6 @@ class Crawler:
                     logger.info(f"File expired ({int(age / 86400)} days old), refreshing: {filename}")
                     need_download = True
 
-            if not need_download:
-                return
 
             await asyncio.sleep(random.uniform(0.5, 1.5))
 
@@ -129,15 +179,28 @@ class Crawler:
 
     async def run(self, retry=3):
         async with aiohttp.ClientSession() as session:
-            # 1. Получаем ссылки
-            links_map = await self.get_sitemap_links(session)
+            logger.info("Gathering links...")
 
-            if not links_map:
-                logger.error("No links found.")
+            # Используем gather, чтобы sitemap и хабы качались одновременно
+            results = await asyncio.gather(
+                self.get_sitemap_links(session),
+                self.get_extra_links(session)
+            )
+
+            sitemap_links = results[0]
+            hub_links = results[1]
+            logger.info(f"Found {len(sitemap_links)} links in sitemap")
+            logger.info(f"Found {len(hub_links)} links in extra hubs")
+
+            # 2. Объединяем словари
+            # Ссылки из хабов перезапишут sitemap (если есть дубли), это ок
+            all_links_map = {**sitemap_links, **hub_links}
+
+            if not all_links_map:
+                logger.error("No links found anywhere.")
                 return
 
-            # Превращаем словарь в список пар, чтобы можно было делить на куски
-            all_items = list(links_map.items())
+            all_items = list(all_links_map.items())
 
             # Настройка батчей
             BATCH_SIZE = 100
