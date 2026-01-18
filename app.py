@@ -136,6 +136,12 @@ for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
+        if msg["role"] == "assistant" and msg.get("sources"):
+            with st.expander(f"📚 Источники ({len(msg['sources'])})", expanded=False):
+                for s in msg["sources"]:
+                    st.markdown(f"[{s.get('title', 'Источник')}]({s.get('url', 'https://dnd.su/')})")
+                    # st.markdown("---")
+
 # 7. Обработка ввода пользователя
 if prompt := st.chat_input("Например: Как работает скрытая атака плута?"):
 
@@ -157,19 +163,25 @@ if prompt := st.chat_input("Например: Как работает скрыт
         # Подготовка истории для передачи в LLM (исключаем системное приветствие, если нужно)
         # Формат: [{"role": "user", "content": "..."}, ...]
         history_context = [
-                              m for m in st.session_state.messages
+                              {"role": m["role"], "content": m["content"]}
+                              for m in st.session_state.messages
                               if m["role"] in ["user", "assistant"]
                           ][:-1]  # Берем все, кроме только что добавленного вопроса (он передается отдельно)
+        sources = []
 
         try:
             # Вызов генератора из сервиса
             # Сервис сам сделает rewrite запроса, поиск в базе и генерацию
-            stream_generator = rag_service.generate_answer(
+            stream_generator = rag_service.generate_answer_with_source(
                 query=prompt,
                 chat_history=history_context
             )
 
             for chunk in stream_generator:
+                if isinstance(chunk, dict):
+                    if chunk.get("type") == "sources":
+                        sources = chunk.get("sources", [])
+                    continue
 
                 if "<think>" in chunk:
                     is_thinking = True
@@ -193,9 +205,15 @@ if prompt := st.chat_input("Например: Как работает скрыт
             # Финальный текст без курсора
             message_placeholder.markdown(full_response)
 
+            if sources:
+                with st.expander(f"📚 Источники ({len(sources)})", expanded=False):
+                    for s in sources:
+                        st.markdown(f"[{s.get('title', 'Источник')}]({s.get('url', 'https://dnd.su/')})")
+                        # st.markdown("---")
+
         except Exception as e:
             st.error(f"Произошла ошибка при генерации: {e}")
             full_response = "Извини, магические потоки нарушены. Попробуй позже."
 
     # Сохраняем ответ бота в историю
-    st.session_state.messages.append({"role": "assistant", "content": full_response})
+    st.session_state.messages.append({"role": "assistant", "content": full_response, "sources": sources})
