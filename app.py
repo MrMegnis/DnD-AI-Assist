@@ -156,7 +156,7 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
 
         if msg["role"] == "assistant" and msg.get("sources"):
-            with st.expander(f"📚 Источники ({len(msg['sources'])})", expanded=False):
+            with st.expander(f"📜 Источники ({len(msg['sources'])})", expanded=False):
                 for s in msg["sources"]:
                     st.markdown(f"[{s.get('title', 'Источник')}]({s.get('url', 'https://dnd.su/')})")
                     # st.markdown("---")
@@ -168,13 +168,14 @@ if prompt := st.chat_input("Например: Как работает скрыт
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        reasoning_expander = st.status("🤔 Думаю...", expanded=False)
+        reasoning_expander = st.status("🔮 Ищу информацию в аркане...", expanded=False)
         reasoning_placeholder = reasoning_expander.empty()
 
         message_placeholder = st.empty()
         full_response = ""
         reasoning_content = ""
         is_thinking = False
+        was_thinking = False
 
         history_context = [
                               {"role": m["role"], "content": m["content"]}
@@ -198,13 +199,15 @@ if prompt := st.chat_input("Например: Как работает скрыт
 
                 if "<think>" in chunk:
                     is_thinking = True
+                    was_thinking = True
                     chunk = chunk.replace("<think>", "")
-                    reasoning_expander.update(label="🧠 Процесс размышления", state="running")
+                    reasoning_expander.update(label="🤔 Думаю...", state="running")
 
                 if "</think>" in chunk:
                     is_thinking = False
+                    was_thinking = True
                     chunk = chunk.replace("</think>", "")
-                    reasoning_expander.update(label="✅ Размышление завершено", state="complete", expanded=False)
+                    reasoning_expander.update(label="✨ Мои думы окончены", state="complete", expanded=False)
 
                 if is_thinking:
                     reasoning_content += chunk
@@ -214,10 +217,13 @@ if prompt := st.chat_input("Например: Как работает скрыт
                         full_response += chunk
                         message_placeholder.markdown(full_response + "▌")
 
+            if not was_thinking:
+                reasoning_expander.update(label="✨ Нашел ответы в аркане", state="complete", expanded=False)
+
             message_placeholder.markdown(full_response)
 
             if sources:
-                with st.expander(f"📚 Источники ({len(sources)})", expanded=False):
+                with st.expander(f"📜 Источники ({len(sources)})", expanded=False):
                     for s in sources:
                         st.markdown(f"[{s.get('title', 'Источник')}]({s.get('url', 'https://dnd.su/')})")
                         # st.markdown("---")
