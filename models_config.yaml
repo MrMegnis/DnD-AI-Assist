@@ -27,6 +27,13 @@ models:
       temperature: 0.1
 #      max_tokens: 1024
 
+  - name: "LLaMa 3.3 70B"
+    provider: "groq"
+    model_id: "llama-3.3-70b-versatile"
+    params:
+      temperature: 0.5
+#      max_tokens: 1024
+
 defaults:
   main_llm: "Qwen 2.5 32B (Balanced)"
   rewriter_llm: "GPT oss 20B"
