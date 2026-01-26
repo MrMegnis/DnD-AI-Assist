@@ -7,10 +7,10 @@ class Settings:
     QDRANT_PATH = os.path.join(os.getcwd(), "DND_db")
     COLLECTION_NAME = "dnd_collection"
 
-    # Куда сохранять данные
+
     DATA_DIR = os.path.join(os.getcwd(), "data", "raw")
 
-    # Фильтры URL (что мы хотим парсить)
+    # Фильтры URL
     # Ключ = категория для БД, Значение = подстрока в URL
     URL_FILTERS = {
         # "spells": "/spells/",

@@ -35,11 +35,11 @@ class QdrantEngine:
             custom_splitter=None
     ):
         """
-        Умный метод добавления документа.
-        1. Сам режет на чанки.
-        2. Сам векторизует (Dense/Sparse/Hybrid).
-        3. Сам формирует payload.
-        4. Сам отправляет в БД батчами.
+        Метод добавления документа.
+        1. Режет на чанки.
+        2. Векторизует (Dense/Sparse/Hybrid).
+        3. Формирует payload.
+        4. Отправляет в БД батчами.
         """
         if not text.strip():
             return
@@ -81,12 +81,8 @@ class QdrantEngine:
             self.db.upsert(points_batch)
 
     def find(self, query: str, filters: dict = None, limit: int = 5):
-        # Логика поиска тоже упрощается благодаря compute_vectors
-
-        # 1. Получаем векторы запроса
         vectors = self.embedder.compute_vectors(query, mode=self.mode, is_query=True)
 
-        # 2. Ищем (передаем векторы по отдельности в адаптер, так как там разная логика prefetch)
         dense_vec = vectors.get(self.db.vector_dense_name)
         sparse_vec = vectors.get(self.db.vector_sparse_name)
 

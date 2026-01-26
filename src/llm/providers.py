@@ -1,6 +1,12 @@
 from typing import List, Generator
-from groq import Groq
+from groq import Groq, RateLimitError, APIError
 from src.llm.interfaces import BaseLLM, Message
+
+
+class ModelRateLimitError(Exception):
+    def __init__(self, model_name):
+        self.message = f"Лимит запросов исчерпан для модели {model_name}."
+        super().__init__(self.message)
 
 
 class GroqLLM(BaseLLM):
@@ -10,24 +16,37 @@ class GroqLLM(BaseLLM):
         self.temperature = temperature
 
     def chat_stream(self, messages: List[Message]) -> Generator[str, None, None]:
-        stream = self.client.chat.completions.create(
-            messages=messages,
-            model=self.model_name,
-            temperature=self.temperature,
-            max_tokens=2048,
-            stream=True
-        )
-        for chunk in stream:
-            content = chunk.choices[0].delta.content
-            if content:
-                yield content
+        try:
+            stream = self.client.chat.completions.create(
+                messages=messages,
+                model=self.model_name,
+                temperature=self.temperature,
+                max_tokens=2048,
+                stream=True
+            )
+            for chunk in stream:
+                content = chunk.choices[0].delta.content
+                if content:
+                    yield content
+
+        except RateLimitError:
+            raise ModelRateLimitError(self.model_name)
+
+        except APIError as e:
+            raise Exception(f"Ошибка API Groq: {str(e)}")
 
     def chat_complete(self, messages: List[Message]) -> str:
-        response = self.client.chat.completions.create(
-            messages=messages,
-            model=self.model_name,
-            temperature=self.temperature,
-            max_tokens=1024,
-            stream=False
-        )
-        return response.choices[0].message.content
+        try:
+            response = self.client.chat.completions.create(
+                messages=messages,
+                model=self.model_name,
+                temperature=self.temperature,
+                max_tokens=1024,
+                stream=False
+            )
+            return response.choices[0].message.content
+        except RateLimitError:
+            raise ModelRateLimitError(self.model_name)
+
+        except APIError as e:
+            raise Exception(f"Ошибка API Groq: {str(e)}")

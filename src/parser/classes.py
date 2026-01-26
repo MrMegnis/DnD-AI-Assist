@@ -8,11 +8,8 @@ class ClassParser(BaseParser):
         title = soup.find("title")
         title_text = self._clean_text(title.text) if title else "Unknown Class"
 
-        # Контент классов обычно лежит в .page-content или .card-body
         content_div = soup.find(class_="card-wrapper") or soup.find(class_="card-body")
 
-        # Специфика классов: там могут быть вкладки (Tabs) для разных архетипов.
-        # Пока берем всё подряд, Markdown конвертер сохранит структуру заголовков.
 
         content_text = self._html_to_markdown(content_div)
 

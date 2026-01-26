@@ -27,7 +27,7 @@ FILE_TTL_SECONDS = FILE_TTL_DAYS * 24 * 60 * 60
 class Crawler:
     def __init__(self):
         self.headers = HEADERS
-        self.semaphore = asyncio.Semaphore(10)  # Ограничиваем кол-во одновременных запросов, чтобы не забанили
+        self.semaphore = asyncio.Semaphore(10)
 
     async def fetch(self, session, url):
         try:
@@ -48,10 +48,9 @@ class Crawler:
         if not xml_content:
             return {}
 
-        soup = BeautifulSoup(xml_content, "lxml-xml")  # Используем lxml для xml
+        soup = BeautifulSoup(xml_content, "lxml-xml")
         links = {}
 
-        # dnd.su sitemap простой, там просто список <loc>
         urls = soup.find_all("loc")
         logger.info(f"Found {len(urls)} URLs in sitemap. Filtering...")
 
@@ -60,7 +59,7 @@ class Crawler:
             for category, filter_str in settings.URL_FILTERS.items():
                 if filter_str in url and url.split("/")[-2] != category and "homebrew" not in url:
                     links[url] = category
-                    break  # Ссылка попадает только в одну категорию
+                    break
 
         logger.info(f"Filtered down to {len(links)} target URLs")
         return links
@@ -87,7 +86,6 @@ class Crawler:
 
             soup = BeautifulSoup(html, "lxml")
 
-            # Ищем все ссылки по селектору
             found_tags = soup.select(selector)
             count = 0
 
@@ -96,22 +94,17 @@ class Crawler:
                 if not href:
                     continue
 
-                # Превращаем относительную ссылку в абсолютную
-                # было: /articles/123-name/ -> стало: https://dnd.su/articles/123-name/
                 full_url = urljoin(url, href)
 
-                # Фильтрация мусора (иногда попадаются ссылки на комментарии #comments)
                 if "#" in full_url:
                     full_url = full_url.split("#")[0]
 
-                # Простая проверка, чтобы не хватать левые ссылки (на админку или другие сайты)
                 if "dnd.su" in full_url:
                     extra_links[full_url] = category
                     count += 1
 
             logger.info(f"Found {count} links in {url}")
 
-            # Небольшая пауза, чтобы не дудосить, если хабов много
             await asyncio.sleep(1)
 
         return extra_links
@@ -128,13 +121,11 @@ class Crawler:
                 age = time.time() - last_modified
 
                 if age < FILE_TTL_SECONDS:
-                    # Файл свежий, пропускаем
                     # logger.debug(f"Skipping fresh file: {filename}")
                     return
                 else:
                     logger.info(f"File expired ({int(age / 86400)} days old), refreshing: {filename}")
                     need_download = True
-
 
             await asyncio.sleep(random.uniform(0.5, 1.5))
 
@@ -181,7 +172,6 @@ class Crawler:
         async with aiohttp.ClientSession() as session:
             logger.info("Gathering links...")
 
-            # Используем gather, чтобы sitemap и хабы качались одновременно
             results = await asyncio.gather(
                 self.get_sitemap_links(session),
                 self.get_extra_links(session)
@@ -192,8 +182,6 @@ class Crawler:
             logger.info(f"Found {len(sitemap_links)} links in sitemap")
             logger.info(f"Found {len(hub_links)} links in extra hubs")
 
-            # 2. Объединяем словари
-            # Ссылки из хабов перезапишут sitemap (если есть дубли), это ок
             all_links_map = {**sitemap_links, **hub_links}
 
             if not all_links_map:
@@ -202,15 +190,12 @@ class Crawler:
 
             all_items = list(all_links_map.items())
 
-            # Настройка батчей
             BATCH_SIZE = 100
-            SLEEP_TIME = 00  # Спим 60 секунд между пачками
+            SLEEP_TIME = 60
 
             logger.info(f"Total links: {len(all_items)}. Processing in batches of {BATCH_SIZE}...")
 
-            # 2. Проходим по списку с шагом BATCH_SIZE
             for i in range(0, len(all_items), BATCH_SIZE):
-                # Вырезаем кусочек списка (от i до i+100)
                 batch = all_items[i: i + BATCH_SIZE]
 
                 tasks = []
@@ -219,10 +204,8 @@ class Crawler:
 
                 logger.info(f"--- Starting batch {i} - {i + len(batch)} ---")
 
-                # Запускаем эту сотню и ЖДЕМ пока она вся выполнится
                 await asyncio.gather(*tasks)
 
-                # 3. Делаем паузу, если это не последняя пачка
                 if i + BATCH_SIZE < len(all_items):
                     logger.info(f"Batch complete. Sleeping {SLEEP_TIME} seconds to cool down...")
                     await asyncio.sleep(SLEEP_TIME)

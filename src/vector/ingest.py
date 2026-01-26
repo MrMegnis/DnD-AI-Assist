@@ -15,31 +15,23 @@ from sentence_transformers import SentenceTransformer
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# --- НАСТРОЙКИ ---
-# Qdrant создаст эту папку и будет хранить там базу
 QDRANT_PATH = os.path.join(os.getcwd(), "DND_db")
 COLLECTION_NAME = "dnd_collection"
 DENSE_VECTOR_NAME = "dense"
 SPARSE_VECTOR_NAME = "sparse"
 
+
 def main():
-    # 1. Инициализация Модели (делаем векторы сами)
     logger.info("Loading AI Model...")
     dense_model = SentenceTransformer('intfloat/multilingual-e5-small')
     sparse_model = SparseTextEmbedding(model_name="Qdrant/bm25")
 
-    # 2. Инициализация Базы
-    # Если path указан - работает локально на диске. Если нет - в памяти.
     client = QdrantClient(path=QDRANT_PATH)
 
-    # Проверяем, есть ли коллекция. Если есть - пересоздаем для чистоты (или оставь проверку)
     if client.collection_exists(collection_name=COLLECTION_NAME):
         logger.warning("Deleting old collection...")
         client.delete_collection(collection_name=COLLECTION_NAME)
 
-    # Создаем коллекцию
-    # size=384 - это размерность вектора для модели MiniLM-L12.
-    # Если возьмешь другую модель, цифру надо менять (у BERT 768).
     client.create_collection(
         collection_name=COLLECTION_NAME,
         vectors_config={
@@ -59,7 +51,6 @@ def main():
 
     logger.info(f"Connected to Qdrant at {QDRANT_PATH}")
 
-    # 3. Подготовка сплиттера
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=1000,
         chunk_overlap=200,
@@ -84,12 +75,10 @@ def main():
 
         if not content.strip(): continue
 
-        # Чанкинг
         full_text = f"{content}"
         chunks = [full_text] if len(full_text) < 1200 else splitter.split_text(full_text)
         points = []
         for i, chunk in enumerate(chunks):
-            # Текст для поиска
             text_to_embed = f"Документ: {filename}\nНазвание: {title}\nСодержание: {chunk}"
 
             dense_input = f"passage: {text_to_embed}"
